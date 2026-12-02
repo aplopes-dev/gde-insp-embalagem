@@ -28,6 +28,7 @@ model BlisterType {
   limitPerBox Int
   code        String   @unique
   Op          Op[]
+  capacityChanges BlisterCapacityChange[]
 }
 
 model ProductType {
@@ -124,6 +125,30 @@ model User {
   OpActivityLogs         OpActivityLog[]
   OccurrencesResponsible OpOccurrence[] @relation("OccurrenceResponsible")
   OccurrencesResolved    OpOccurrence[] @relation("OccurrenceResolver")
+  BlisterCapacityChanges BlisterCapacityChange[]
+}
+
+/// Auditoria da capacidade vigente do blister. Não está ligada a uma OP:
+/// a alteração vale para OPs que ainda não existem no Postgres.
+model BlisterCapacityChange {
+  id                  String      @id @default(uuid())
+  blisterTypeId       Int
+  blisterType         BlisterType @relation(fields: [blisterTypeId], references: [id], onDelete: Restrict)
+  userId              String
+  user                User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  previousSlots       Int
+  previousLimitPerBox Int
+  newSlots            Int
+  newLimitPerBox      Int
+  jerpSlots           Int?
+  jerpLimitPerBox     Int?
+  jerpOpRef           String?
+  jerpReadError       String?
+  pendingOpCount      Int
+  createdAt           DateTime    @default(now())
+
+  @@index([blisterTypeId])
+  @@index([createdAt])
 }
 
 enum UserRole {

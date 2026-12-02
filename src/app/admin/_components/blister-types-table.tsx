@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Trash2, Edit2 } from "lucide-react";
+import Link from "next/link";
 import { AdvancedFilter, FilterField } from "./advanced-filter";
 
 interface BlisterType {
@@ -350,6 +351,7 @@ export function BlisterTypesTable() {
               <Input
                 type="number"
                 value={formData.slots}
+                disabled={editingId !== null}
                 onChange={(e) => setFormData({ ...formData, slots: parseInt(e.target.value) || 0 })}
                 placeholder="Número de slots"
               />
@@ -359,10 +361,20 @@ export function BlisterTypesTable() {
               <Input
                 type="number"
                 value={formData.limitPerBox}
+                disabled={editingId !== null}
                 onChange={(e) => setFormData({ ...formData, limitPerBox: parseInt(e.target.value) || 0 })}
                 placeholder="Limite por caixa"
               />
             </div>
+            {editingId !== null ? (
+              <p className="text-sm text-amber-800 dark:text-amber-200">
+                Peças por blister e blisters por caixa alteram-se em{" "}
+                <Link href="/admin/blister-capacity" className="underline">
+                  Capacidade do blister
+                </Link>
+                , com confirmação e auditoria.
+              </p>
+            ) : null}
             <div>
               <label className="block text-sm font-medium mb-1">Descrição</label>
               <Input

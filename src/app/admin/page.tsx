@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Database, BarChart3, ArrowRight, ArrowLeft, Users } from "lucide-react";
+import { Database, BarChart3, ArrowRight, ArrowLeft, Users, Package } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -113,6 +113,36 @@ export default async function AdminPage() {
               <p className="text-xs text-green-600 dark:text-green-400 pt-2">
                 ✓ Acesso exclusivo para supervisores
               </p>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <Package className="w-8 h-8 text-amber-600 dark:text-amber-400" />
+                <div>
+                  <CardTitle>Capacidade do blister</CardTitle>
+                  <CardDescription>Peças por blister e blisters por caixa</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Actualiza a capacidade vigente no GDE. OPs já criadas mantêm a quantidade gravada nas caixas.
+              </p>
+              <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-2 ml-4">
+                <li>✓ Comparar com a leitura actual do JERP</li>
+                <li>✓ Ver OPs pendentes antes de gravar</li>
+                <li>✓ Auditoria de quem alterou e quando</li>
+              </ul>
+              <div className="pt-4">
+                <Link href="/admin/blister-capacity" className="w-full">
+                  <Button className="w-full gap-2 bg-amber-600 hover:bg-amber-700">
+                    Actualizar capacidade
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+              </div>
             </CardContent>
           </Card>
 
